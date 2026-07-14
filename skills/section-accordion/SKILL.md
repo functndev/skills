@@ -1,6 +1,6 @@
 ---
 name: section-accordion
-description: Add an Accordion (expandable FAQ-style list) page section to the site, end to end — the Sanity data model and the TaylorUI-backed UI. Use this whenever the user asks to add, build, or set up an Accordion section, an FAQ section, or an expandable-questions section, especially alongside a Figma link. This is a specialization of the general `sanity-section-from-figma` and `taylorui-component` skills — read those for the underlying mechanics (Figma analysis, AGENTS.md checklist, TaylorUI copy steps); this file only captures what's specific to Accordion: the exact field shape already validated once in this project, and the design/behavior decisions that came out of building it the first time.
+description: Add an Accordion (expandable FAQ-style list) page section to the site, end to end — the Sanity data model and the TaylorUI-backed UI. Use this whenever the user asks to add, build, or set up an Accordion section, an FAQ section, or an expandable-questions section, especially alongside a Figma link. This is a specialization of the general `sanity-section-from-figma` and `taylorui-component` skills — read those for the underlying mechanics (Figma analysis, AGENTS.md checklist, TaylorUI copy steps); this file only captures what's specific to Accordion — the exact field shape already validated once in this project, and the design/behavior decisions that came out of building it the first time.
 ---
 
 # Accordion section
@@ -59,38 +59,38 @@ Follow `taylorui-component`'s Flow B (pulling in a section template). Source:
 template), both from `github.com/functndev/taylorui`. Known specifics for
 this section, from having built it once already:
 
-- **Visual treatment**: a real Accordion Figma design tends to render as a
-  flat, divided FAQ-style list — a top/bottom border with a divider line
-  between each item (`divide-y border-y`) — rather than TaylorUI's default
-  per-item rounded "card" with its own background and hover state. Strip the
-  card treatment unless the specific design you're given actually shows
-  cards.
-- **Icon**: check whether the design uses two distinct icon assets (a plus
-  icon closed, a minus/different icon open) rather than a single icon that
-  rotates. If so, that's a swap-two-icons implementation (toggle opacity/
-  rotation between both, keyed off the disclosure's expanded `data-state`),
-  not TaylorUI's default single rotating add-circle icon.
-- **Numbered items**: if the design shows a running ordinal next to each
-  item, render it from the array index (`${index + 1}.padStart(2, '0')`) and
-  give it a color change tied to the open state via
-  `group-data-[state=open]/accordion-header:text-<primary-token>` — this
-  reads directly off the accordion header's own expanded state, no extra
-  prop needed.
-- **Wiring `allowsMultipleExpanded`**: passes straight through to
-  `<AccordionGroup allowsMultipleExpanded={section.allowsMultipleExpanded ??
+-   **Visual treatment**: a real Accordion Figma design tends to render as a
+    flat, divided FAQ-style list — a top/bottom border with a divider line
+    between each item (`divide-y border-y`) — rather than TaylorUI's default
+    per-item rounded "card" with its own background and hover state. Strip the
+    card treatment unless the specific design you're given actually shows
+    cards.
+-   **Icon**: check whether the design uses two distinct icon assets (a plus
+    icon closed, a minus/different icon open) rather than a single icon that
+    rotates. If so, that's a swap-two-icons implementation (toggle opacity/
+    rotation between both, keyed off the disclosure's expanded `data-state`),
+    not TaylorUI's default single rotating add-circle icon.
+-   **Numbered items**: if the design shows a running ordinal next to each
+    item, render it from the array index (`${index + 1}.padStart(2, '0')`) and
+    give it a color change tied to the open state via
+    `group-data-[state=open]/accordion-header:text-<primary-token>` — this
+    reads directly off the accordion header's own expanded state, no extra
+    prop needed.
+-   **Wiring `allowsMultipleExpanded`**: passes straight through to
+    `<AccordionGroup allowsMultipleExpanded={section.allowsMultipleExpanded ??
 false}>` — it's already a valid prop on the underlying react-aria
-  `DisclosureGroup`, nothing extra to add to the component wrapper.
-- **Wiring `openByDefault`**: collect the keys of items with `openByDefault`
-  set and pass as `defaultExpandedKeys` on `<AccordionGroup>` — but this only
-  works if each `<Accordion>` also gets an explicit `id={item._key}` prop.
-  React's `key` prop is invisible outside React's own reconciliation;
-  react-aria's expanded-keys mechanism matches against `id`, not `key`, so
-  without it `defaultExpandedKeys`/`allowsMultipleExpanded` silently do
-  nothing.
-- **Panel height animation**: if the copied `AccordionPanel` references a CSS
-  variable like `--disclosure-panel-height` with no visible code setting it,
-  that's react-aria-components' `DisclosurePanel` managing it internally —
-  don't reimplement height measurement manually.
+    `DisclosureGroup`, nothing extra to add to the component wrapper.
+-   **Wiring `openByDefault`**: collect the keys of items with `openByDefault`
+    set and pass as `defaultExpandedKeys` on `<AccordionGroup>` — but this only
+    works if each `<Accordion>` also gets an explicit `id={item._key}` prop.
+    React's `key` prop is invisible outside React's own reconciliation;
+    react-aria's expanded-keys mechanism matches against `id`, not `key`, so
+    without it `defaultExpandedKeys`/`allowsMultipleExpanded` silently do
+    nothing.
+-   **Panel height animation**: if the copied `AccordionPanel` references a CSS
+    variable like `--disclosure-panel-height` with no visible code setting it,
+    that's react-aria-components' `DisclosurePanel` managing it internally —
+    don't reimplement height measurement manually.
 
 ## Verifying
 

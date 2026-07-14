@@ -50,16 +50,16 @@ partial context you already pulled rather than blocking the whole task on it.
 
 Split fields into two groups:
 
-- **Section-level fields** — things like a heading or description sitting
-  above the main content. Figma can't tell you whether a field is required, so
-  explicitly ask the user rather than guessing.
-- **Item-level fields** — if the section contains repeatable items (accordion
-  entries, cards, tabs, testimonials...), work out title/text/media/link per
-  item. Component variants like `image=true/false` or designer annotations
-  ("images are optional", "buttons are optional") are strong signals for which
-  fields are optional — but verify singular vs. plural (e.g. "buttons" in an
-  annotation doesn't necessarily mean an array; check the actual component
-  instance for how many link/button slots it has).
+-   **Section-level fields** — things like a heading or description sitting
+    above the main content. Figma can't tell you whether a field is required, so
+    explicitly ask the user rather than guessing.
+-   **Item-level fields** — if the section contains repeatable items (accordion
+    entries, cards, tabs, testimonials...), work out title/text/media/link per
+    item. Component variants like `image=true/false` or designer annotations
+    ("images are optional", "buttons are optional") are strong signals for which
+    fields are optional — but verify singular vs. plural (e.g. "buttons" in an
+    annotation doesn't necessarily mean an array; check the actual component
+    instance for how many link/button slots it has).
 
 Watch for component props that are visible in the design but aren't editorial
 content — e.g. a rendered ordinal like `01`, `02`... next to each item. Unless
@@ -72,19 +72,19 @@ adding or omitting the field.
 Before proposing types, read the existing schema conventions in this repo so
 the new section fits rather than reinvents:
 
-- `src/sanity/schemas/documents/section-*.ts` — how existing sections are
-  structured (fields, `groups`, icon, `preview`).
-- `src/sanity/schemas/objects/` — existing reusable object types. If the new
-  section needs repeatable items, that's usually a new named object type here
-  (see how `callout`/`quote`/`customerLocation` are structured), not an inline
-  anonymous object.
-- `src/sanity/schemas/documents/link.ts` — links are modeled as a referenced
-  `link` **document** (internal page ref or external URL, resolved at query
-  time), not inline button fields on the section/item itself.
-- `src/sanity/schemas/documents/media-image.ts` — images are a referenced
-  `media.image` document, not an inline image field.
-- The naming/internationalization conventions table in `AGENTS.md` (see
-  `references/fallback-checklist.md` if that table is missing or out of date).
+-   `src/sanity/schemas/documents/section-*.ts` — how existing sections are
+    structured (fields, `groups`, icon, `preview`).
+-   `src/sanity/schemas/objects/` — existing reusable object types. If the new
+    section needs repeatable items, that's usually a new named object type here
+    (see how `callout`/`quote`/`customerLocation` are structured), not an inline
+    anonymous object.
+-   `src/sanity/schemas/documents/link.ts` — links are modeled as a referenced
+    `link` **document** (internal page ref or external URL, resolved at query
+    time), not inline button fields on the section/item itself.
+-   `src/sanity/schemas/documents/media-image.ts` — images are a referenced
+    `media.image` document, not an inline image field.
+-   The naming/internationalization conventions table in `AGENTS.md` (see
+    `references/fallback-checklist.md` if that table is missing or out of date).
 
 ## 3. Present the plan and get agreement
 

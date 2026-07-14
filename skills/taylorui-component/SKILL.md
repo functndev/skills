@@ -8,13 +8,13 @@ description: Pull a component or page-section template from the in-house TaylorU
 TaylorUI ships as source you copy and adapt, not a package you install. This
 skill covers two related but distinct jobs:
 
-- **Flow A — a single component**: the user wants one piece of UI (a button,
-  a carousel, a form field) with no CMS/page-section angle.
-- **Flow B — a page section**: the user wants a full section backed by a
-  TaylorUI *section template*, which itself is built from one or more
-  TaylorUI components. Flow B is a superset of Flow A — run Flow A once per
-  component the section depends on, then do the section-specific wiring on
-  top.
+-   **Flow A — a single component**: the user wants one piece of UI (a button,
+    a carousel, a form field) with no CMS/page-section angle.
+-   **Flow B — a page section**: the user wants a full section backed by a
+    TaylorUI _section template_, which itself is built from one or more
+    TaylorUI components. Flow B is a superset of Flow A — run Flow A once per
+    component the section depends on, then do the section-specific wiring on
+    top.
 
 If it's not obvious which flow applies from the request, ask — a "component"
 request and a "section" request lead to different target folders and, for
@@ -57,28 +57,29 @@ git clone --depth 1 https://github.com/functndev/taylorui.git <scratch-dir>/tayl
 3. **Copy the required folders**, preserving TaylorUI's internal path
    structure (`/components/<name>/` in TaylorUI → `/components/<name>/` in
    this project). If the destination folder already exists:
-   - Check `git log --follow` on the existing file(s) and grep for importers
-     (`grep -rn "components/<name>"`) before deciding anything — an existing
-     file with no importers and a commit history mentioning TaylorUI is
-     likely unfinished prior integration work worth finishing, not dead code
-     to leave alone or an unrelated collision.
-   - If it's genuinely a different, actively-used component that happens to
-     share a name, rename the new one rather than overwriting.
-   - If it's a prior TaylorUI copy, diff it against the fresh clone: reuse
-     and refine in place, keeping any deliberate prior customization (e.g.
-     colors already adjusted to the project's palette) and layering the rest
-     of this checklist on top.
-   - For `/lib/` files specifically (hooks, `cn.ts`, etc.), copy the whole
-     folder's contents per TaylorUI's getting-started guide, but diff any
-     file that already exists in the project first — a comment or docstring
-     difference isn't worth flagging, but a real behavioral difference is
-     worth surfacing before overwriting.
+
+    - Check `git log --follow` on the existing file(s) and grep for importers
+      (`grep -rn "components/<name>"`) before deciding anything — an existing
+      file with no importers and a commit history mentioning TaylorUI is
+      likely unfinished prior integration work worth finishing, not dead code
+      to leave alone or an unrelated collision.
+    - If it's genuinely a different, actively-used component that happens to
+      share a name, rename the new one rather than overwriting.
+    - If it's a prior TaylorUI copy, diff it against the fresh clone: reuse
+      and refine in place, keeping any deliberate prior customization (e.g.
+      colors already adjusted to the project's palette) and layering the rest
+      of this checklist on top.
+    - For `/lib/` files specifically (hooks, `cn.ts`, etc.), copy the whole
+      folder's contents per TaylorUI's getting-started guide, but diff any
+      file that already exists in the project first — a comment or docstring
+      difference isn't worth flagging, but a real behavioral difference is
+      worth surfacing before overwriting.
 
 4. **Replace the icon library.** TaylorUI uses Remix icons
    (`@remixicon/react`). Check `AGENTS.md` and `package.json` for what this
    project actually uses — if it's already Remixicon, this step is a no-op
-   for the *library*, though you may still want to pick different icon
-   *shapes* to match a specific design (that's a design decision, not a
+   for the _library_, though you may still want to pick different icon
+   _shapes_ to match a specific design (that's a design decision, not a
    library-replacement one). If the project uses something else, swap every
    icon import for the closest equivalent shape in the project's library.
 
@@ -129,7 +130,7 @@ that first for each one. On top of that:
    `.data.tsx` file is fake data shaped like whatever props the section
    component expects — replace that entirely with a `section` prop typed
    from the Sanity partial for this section (see the `sanity-section-from-
-   figma` skill for how that type gets created during the data-model phase).
+figma` skill for how that type gets created during the data-model phase).
    Delete the import of the `.data.tsx` file; it shouldn't ship.
 
 4. **Wire the section into the dispatcher.** Add a `case` for the new
@@ -155,7 +156,7 @@ reference/kitchen-sink page that lists section types, attach the section
 there and check it in the browser: expand/collapse or other interaction
 states, mobile layout, and the console/network tabs for errors. One thing
 worth knowing about the preview tools specifically: after triggering a click
-via `preview_eval`, read back state (e.g. `aria-expanded`) in a *separate*
+via `preview_eval`, read back state (e.g. `aria-expanded`) in a _separate_
 `preview_eval` call rather than the same script — React's state update hasn't
 necessarily flushed to the DOM by the time a synchronous script right after
 `.click()` reads it back.

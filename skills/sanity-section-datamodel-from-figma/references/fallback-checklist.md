@@ -9,20 +9,20 @@ longer matches what's described).
 ## Naming conventions
 
 | Category         | `name` / `type` pattern         | Example                             |
-| ----------------- | -------------------------------- | ------------------------------------ |
-| Document          | `kebab-case`                     | `page`, `media.image`               |
-| Section document   | `section.camelCase`              | `section.text`, `section.textMedia` |
-| Object             | `kebab-case` or `category.name`  | `seo.page`, `customerLocation`      |
+| ---------------- | ------------------------------- | ----------------------------------- |
+| Document         | `kebab-case`                    | `page`, `media.image`               |
+| Section document | `section.camelCase`             | `section.text`, `section.textMedia` |
+| Object           | `kebab-case` or `category.name` | `seo.page`, `customerLocation`      |
 
 ## Internationalization field types
 
 Multi-language fields use `sanity-plugin-internationalized-array` types:
 
-- `internationalizedArrayString` — short text (headings, titles)
-- `internationalizedArrayText` — multi-line plain text (no rich formatting)
-- `internationalizedArrayBlock.simple` — Portable Text (rich formatting, links)
-- `internationalizedArrayImage` — images
-- `internationalizedArraySlug` — slugs (validate with `validateInternationalizedSlug`)
+-   `internationalizedArrayString` — short text (headings, titles)
+-   `internationalizedArrayText` — multi-line plain text (no rich formatting)
+-   `internationalizedArrayBlock.simple` — Portable Text (rich formatting, links)
+-   `internationalizedArrayImage` — images
+-   `internationalizedArraySlug` — slugs (validate with `validateInternationalizedSlug`)
 
 Pick `internationalizedArrayText` unless the design or the user's brief clearly
 calls for rich text (bold/links/lists inside the field) — check with the user
@@ -32,33 +32,33 @@ if it's ambiguous rather than defaulting to the richer type.
 
 ```ts
 // src/sanity/schemas/documents/section-my-section.ts
-import { defineArrayMember, defineField, defineType } from 'sanity';
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const mySectionSchema = defineType({
-  name: 'section.mySectionName',
-  title: 'My Section',
-  type: 'document',
-  icon: () => '🧩',
-  groups: [{ name: 'content', title: 'Content' }],
-  fields: [
-    defineField({ name: 'name', title: 'Internal name', type: 'string' }),
-    defineField({
-      name: 'heading',
-      title: 'Heading',
-      type: 'internationalizedArrayString',
-      validation: (Rule) => Rule.required(),
-      group: 'content',
-    }),
-    // ...other section-level fields
-    defineField({
-      name: 'items',
-      title: 'Items',
-      type: 'array',
-      of: [defineArrayMember({ type: 'myItemObjectName' })],
-      group: 'content',
-    }),
-  ],
-  preview: { select: { title: 'name' } },
+    name: "section.mySectionName",
+    title: "My Section",
+    type: "document",
+    icon: () => "🧩",
+    groups: [{ name: "content", title: "Content" }],
+    fields: [
+        defineField({ name: "name", title: "Internal name", type: "string" }),
+        defineField({
+            name: "heading",
+            title: "Heading",
+            type: "internationalizedArrayString",
+            validation: (Rule) => Rule.required(),
+            group: "content",
+        }),
+        // ...other section-level fields
+        defineField({
+            name: "items",
+            title: "Items",
+            type: "array",
+            of: [defineArrayMember({ type: "myItemObjectName" })],
+            group: "content",
+        }),
+    ],
+    preview: { select: { title: "name" } },
 });
 ```
 
@@ -72,20 +72,39 @@ expected, not a bug.
 
 ```ts
 // src/sanity/schemas/objects/my-item-object-name.ts
-import { defineField, defineType } from 'sanity';
+import { defineField, defineType } from "sanity";
 
 export const myItemObjectSchema = defineType({
-  name: 'myItemObjectName',
-  title: 'My Item',
-  type: 'object',
-  icon: () => '🧩',
-  fields: [
-    defineField({ name: 'title', title: 'Title', type: 'internationalizedArrayString', validation: (Rule) => Rule.required() }),
-    defineField({ name: 'text', title: 'Text', type: 'internationalizedArrayText' }),
-    defineField({ name: 'media', title: 'Media', type: 'reference', to: [{ type: 'media.image' }] }),
-    defineField({ name: 'link', title: 'Link', type: 'reference', to: [{ type: 'link' }] }),
-  ],
-  preview: { select: { title: 'title.0.value' } },
+    name: "myItemObjectName",
+    title: "My Item",
+    type: "object",
+    icon: () => "🧩",
+    fields: [
+        defineField({
+            name: "title",
+            title: "Title",
+            type: "internationalizedArrayString",
+            validation: (Rule) => Rule.required(),
+        }),
+        defineField({
+            name: "text",
+            title: "Text",
+            type: "internationalizedArrayText",
+        }),
+        defineField({
+            name: "media",
+            title: "Media",
+            type: "reference",
+            to: [{ type: "media.image" }],
+        }),
+        defineField({
+            name: "link",
+            title: "Link",
+            type: "reference",
+            to: [{ type: "link" }],
+        }),
+    ],
+    preview: { select: { title: "title.0.value" } },
 });
 ```
 
@@ -93,18 +112,18 @@ export const myItemObjectSchema = defineType({
 
 ```ts
 // src/sanity/schemas/index.ts
-import { mySectionSchema } from './documents/section-my-section';
-import { myItemObjectSchema } from './objects/my-item-object-name';
+import { mySectionSchema } from "./documents/section-my-section";
+import { myItemObjectSchema } from "./objects/my-item-object-name";
 
-const objects = [/* ...existing */, myItemObjectSchema];
-const sections = [/* ...existing */, mySectionSchema];
+const objects = [, /* ...existing */ myItemObjectSchema];
+const sections = [, /* ...existing */ mySectionSchema];
 ```
 
 ```ts
 // src/sanity/constants.ts — keep this array alphabetical by type name
 export const PAGE_SECTION_REFERENCES: TypeReference[] = [
-  // ...existing
-  { type: 'section.mySectionName' },
+    // ...existing
+    { type: "section.mySectionName" },
 ];
 ```
 
@@ -117,8 +136,8 @@ S.documentTypeListItem('section.mySectionName'),
 
 ```ts
 // src/sanity/partials/section-my-section.ts
-import { defineQuery } from 'next-sanity';
-import { myItemPartial } from '@/sanity/partials/my-item-object-name'; // if applicable
+import { defineQuery } from "next-sanity";
+import { myItemPartial } from "@/sanity/partials/my-item-object-name"; // if applicable
 
 // @sanity-typegen-ignore
 export const mySectionPartial = defineQuery(`
@@ -134,7 +153,7 @@ export const mySectionPartial = defineQuery(`
 
 ```ts
 // src/sanity/partials/sections.ts
-import { mySectionPartial } from '@/sanity/partials/section-my-section';
+import { mySectionPartial } from "@/sanity/partials/section-my-section";
 
 export const sectionsPartial = defineQuery(`
   _id,
@@ -163,7 +182,7 @@ export const myItemPartial = defineQuery(`
 
 ```ts
 // src/lib/types/sanity.types.ts
-import { mySectionPartial } from '@/sanity/partials/section-my-section';
+import { mySectionPartial } from "@/sanity/partials/section-my-section";
 
 const partialTypes = defineQuery(`{
   // ...existing
@@ -173,8 +192,11 @@ const partialTypes = defineQuery(`{
 }`);
 
 // near the bottom of the file
-export type MySectionSection = Extract<Section, { _type: 'section.mySectionName' }>;
-export type MySectionItem = NonNullable<MySectionSection['items']>[number];
+export type MySectionSection = Extract<
+    Section,
+    { _type: "section.mySectionName" }
+>;
+export type MySectionItem = NonNullable<MySectionSection["items"]>[number];
 ```
 
 Then run `npm run sanity:generate:types`, `npm run types:check`, `npm run lint`,

@@ -78,12 +78,12 @@ this is what makes the seed data useful for checking the UI later covers every
 case. For an accordion-style item schema with optional image and optional
 link, a reasonable spread across two example sections (4 items each) is:
 
-| Item | Image | Link |
-|---|---|---|
-| 1 | — | — |
-| 2 | ✓ | internal |
-| 3 | ✓ | — |
-| 4 | — | external |
+| Item | Image | Link     |
+| ---- | ----- | -------- |
+| 1    | —     | —        |
+| 2    | ✓     | internal |
+| 3    | ✓     | —        |
+| 4    | —     | external |
 
 Don't just duplicate the same combination across every item for volume's sake.
 
