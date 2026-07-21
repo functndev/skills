@@ -1,0 +1,361 @@
+{
+  "documents": [
+    {
+      "_id": "intro-section",
+      "_type": "section.text",
+      "name": "Intro",
+      "text": [
+        {
+          "_key": "intro-en",
+          "_type": "internationalizedArrayBlockSimpleValue",
+          "language": "en",
+          "value": [
+            {
+              "_key": "b1",
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_key": "s1",
+                  "_type": "span",
+                  "text": "Welcome to our amazing website! This is an introductory section that explains what we do.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_key": "intro-de",
+          "_type": "internationalizedArrayBlockSimpleValue",
+          "language": "de",
+          "value": [
+            {
+              "_key": "b1",
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_key": "s1",
+                  "_type": "span",
+                  "text": "Willkommen auf unserer Website! Dies ist ein einleitender Abschnitt.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": "features-section",
+      "_type": "section.text",
+      "name": "Features",
+      "text": [
+        {
+          "_key": "features-en",
+          "_type": "internationalizedArrayBlockSimpleValue",
+          "language": "en",
+          "value": [
+            {
+              "_key": "b1",
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_key": "s1",
+                  "_type": "span",
+                  "text": "Here are some of the features that make our product great.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_key": "features-de",
+          "_type": "internationalizedArrayBlockSimpleValue",
+          "language": "de",
+          "value": [
+            {
+              "_key": "b1",
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_key": "s1",
+                  "_type": "span",
+                  "text": "Hier sind einige Features, die unser Produkt auszeichnen.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": "contact-section",
+      "_type": "section.text",
+      "name": "Contact",
+      "text": [
+        {
+          "_key": "contact-en",
+          "_type": "internationalizedArrayBlockSimpleValue",
+          "language": "en",
+          "value": [
+            {
+              "_key": "b1",
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_key": "s1",
+                  "_type": "span",
+                  "text": "Get in touch with us — we would love to hear from you.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_key": "contact-de",
+          "_type": "internationalizedArrayBlockSimpleValue",
+          "language": "de",
+          "value": [
+            {
+              "_key": "b1",
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_key": "s1",
+                  "_type": "span",
+                  "text": "Kontaktieren Sie uns — wir freuen uns von Ihnen zu hören.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": "homePage",
+      "_type": "homePage",
+      "name": "Home Page",
+      "title": [
+        {
+          "_key": "home-title-de",
+          "_type": "internationalizedArrayStringValue",
+          "language": "de",
+          "value": "Startseite"
+        },
+        {
+          "_key": "home-title-en",
+          "_type": "internationalizedArrayStringValue",
+          "language": "en",
+          "value": "Home Page"
+        }
+      ],
+      "sections": [
+        {
+          "_key": "1",
+          "_type": "reference",
+          "_ref": "intro-section"
+        }
+      ]
+    },
+    {
+      "_id": "about-us",
+      "_type": "page",
+      "name": "About Us",
+      "title": [
+        {
+          "_key": "about-title-de",
+          "_type": "internationalizedArrayStringValue",
+          "language": "de",
+          "value": "Über uns"
+        },
+        {
+          "_key": "about-title-en",
+          "_type": "internationalizedArrayStringValue",
+          "language": "en",
+          "value": "About us"
+        }
+      ],
+      "slug": [
+        {
+          "_key": "about-slug-de",
+          "_type": "internationalizedArraySlugValue",
+          "language": "de",
+          "value": { "_type": "slug", "current": "ueber-uns" }
+        },
+        {
+          "_key": "about-slug-en",
+          "_type": "internationalizedArraySlugValue",
+          "language": "en",
+          "value": { "_type": "slug", "current": "about-us" }
+        }
+      ],
+      "sections": [
+        {
+          "_key": "1",
+          "_type": "reference",
+          "_ref": "intro-section"
+        },
+        {
+          "_key": "2",
+          "_type": "reference",
+          "_ref": "features-section"
+        }
+      ]
+    },
+    {
+      "_id": "contact-us",
+      "_type": "page",
+      "name": "Contact Us",
+      "title": [
+        {
+          "_key": "contact-title-de",
+          "_type": "internationalizedArrayStringValue",
+          "language": "de",
+          "value": "Kontakt"
+        },
+        {
+          "_key": "contact-title-en",
+          "_type": "internationalizedArrayStringValue",
+          "language": "en",
+          "value": "Contact us"
+        }
+      ],
+      "slug": [
+        {
+          "_key": "contact-slug-de",
+          "_type": "internationalizedArraySlugValue",
+          "language": "de",
+          "value": { "_type": "slug", "current": "kontakt" }
+        },
+        {
+          "_key": "contact-slug-en",
+          "_type": "internationalizedArraySlugValue",
+          "language": "en",
+          "value": { "_type": "slug", "current": "contact-us" }
+        }
+      ],
+      "sections": [
+        {
+          "_key": "1",
+          "_type": "reference",
+          "_ref": "contact-section"
+        }
+      ]
+    },
+    {
+      "_id": "facebook-link",
+      "_type": "link",
+      "name": "Footer menu: Facebook",
+      "title": [
+        {
+          "_key": "fb-de",
+          "_type": "internationalizedArrayStringValue",
+          "language": "de",
+          "value": "Facebook"
+        },
+        {
+          "_key": "fb-en",
+          "_type": "internationalizedArrayStringValue",
+          "language": "en",
+          "value": "Facebook"
+        }
+      ],
+      "externalUrl": "https://facebook.com",
+      "openInNewWindow": true,
+      "noFollow": true
+    },
+    {
+      "_id": "github-link",
+      "_type": "link",
+      "name": "Footer menu: GitHub",
+      "title": [
+        {
+          "_key": "gh-de",
+          "_type": "internationalizedArrayStringValue",
+          "language": "de",
+          "value": "Github"
+        },
+        {
+          "_key": "gh-en",
+          "_type": "internationalizedArrayStringValue",
+          "language": "en",
+          "value": "Github"
+        }
+      ],
+      "externalUrl": "https://github.com",
+      "openInNewWindow": true,
+      "noFollow": true
+    },
+    {
+      "_id": "linkedin-link",
+      "_type": "link",
+      "name": "Footer menu: LinkedIn",
+      "title": [
+        {
+          "_key": "li-de",
+          "_type": "internationalizedArrayStringValue",
+          "language": "de",
+          "value": "LinkedIn"
+        },
+        {
+          "_key": "li-en",
+          "_type": "internationalizedArrayStringValue",
+          "language": "en",
+          "value": "LinkedIn"
+        }
+      ],
+      "externalUrl": "https://linkedin.com",
+      "openInNewWindow": true,
+      "noFollow": true
+    },
+    {
+      "_id": "settings",
+      "_type": "settings",
+      "mainMenu": [
+        {
+          "_key": "1",
+          "_type": "reference",
+          "_ref": "about-us"
+        },
+        {
+          "_key": "2",
+          "_type": "reference",
+          "_ref": "contact-us"
+        }
+      ],
+      "footerMenu": [
+        {
+          "_key": "1",
+          "_type": "reference",
+          "_ref": "facebook-link"
+        },
+        {
+          "_key": "2",
+          "_type": "reference",
+          "_ref": "github-link"
+        },
+        {
+          "_key": "3",
+          "_type": "reference",
+          "_ref": "linkedin-link"
+        }
+      ]
+    }
+  ]
+}
