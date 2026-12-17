@@ -1,0 +1,3 @@
+[test]
+# conventions/ holds reference tests that only make sense inside a project.
+root = "scripts"

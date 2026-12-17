@@ -1,0 +1,4 @@
+[install]
+# Holds back versions published in the last 3 days; see .claude/rules/core.md.
+minimumReleaseAge = 259200
+minimumReleaseAgeExcludes = ["@types/node", "typescript"]

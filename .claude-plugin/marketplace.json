@@ -1,0 +1,14 @@
+{
+  "name": "functndev",
+  "description": "functn's Claude Code plugins for our Next.js + Sanity projects.",
+  "owner": {
+    "name": "functn GmbH"
+  },
+  "plugins": [
+    {
+      "name": "functn",
+      "source": "./plugins/functn",
+      "description": "functn's project tooling: set up and upgrade projects, build Sanity sections from Figma, pull in TaylorUI components."
+    }
+  ]
+}

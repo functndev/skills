@@ -1,0 +1,9 @@
+{
+  "name": "functn-skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "format": "bunx prettier --write ."
+  }
+}
