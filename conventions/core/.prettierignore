@@ -1,0 +1,7 @@
+.sanity
+.next
+public
+src/sanity/typegen
+
+# next-intl
+src/messages/*.d.json.ts

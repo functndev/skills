@@ -1,0 +1,10 @@
+{
+  "breadcrumb": {
+    "label": "Breadcrumb",
+    "home": "Home"
+  },
+  "llms": {
+    "pages": "Pages",
+    "otherLanguages": "Other languages"
+  }
+}

@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+@import './typography.css';
+
+/**
+ * Per project: the design tokens from the Figma file, and which colour pairs
+ * meet WCAG AA contrast (4.5:1 for text, 3:1 for large text and UI). List the
+ * allowed pairs in CLAUDE.md too.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --brand: #0057b8;
+  --focus: #0057b8;
+  --focus-inverse: #ffffff;
+
+  /**
+   * Horizontal padding between page sections and the viewport edge.
+   * `page-gutter` for the usual content width, `page-gutter-wide` for layouts
+   * that run nearly edge to edge.
+   * Per project: the values from the Figma frames.
+   */
+  --page-gutter: 1rem;
+  --page-gutter-wide: 1rem;
+
+  @variant md {
+    --page-gutter: 2rem;
+    --page-gutter-wide: 1.5rem;
+  }
+
+  @variant lg {
+    --page-gutter: 6rem;
+    --page-gutter-wide: 2rem;
+  }
+}
+
+@theme inline {
+  /* Only the design palette is available; Tailwind's default colours are removed. */
+  --color-*: initial;
+  --color-current: currentColor;
+  --color-transparent: transparent;
+  /* Per project: one line per token in :root. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+
+  /* Per project: the fonts loaded in the [locale] layout. */
+  --font-sans: var(--font-body), sans-serif;
+
+  /*
+   * One breakpoint per Figma frame; base styles are the mobile frame. Keep
+   * these in sync with BREAKPOINTS in eslint.config.mjs.
+   * Per project: the frame widths.
+   */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 75rem;
+  --breakpoint-xl: 120rem;
+
+  --spacing-page-gutter: var(--page-gutter);
+  --spacing-page-gutter-wide: var(--page-gutter-wide);
+}
+
+/**
+ * Focus rings: two 3px rings ending 6px from the element.
+ *
+ * - `focus-ring`: light inside, focus colour outside. Use on every interactive
+ *   element.
+ * - `focus-ring-inverse`: for elements on dark or coloured backgrounds.
+ * - `manual-focus-ring` / `manual-focus-ring-inverse`: the same rings without
+ *   `:focus-visible`, so a container can show focus for an element inside it,
+ *   e.g. `has-[a:focus-visible]:manual-focus-ring` on a card whose link is
+ *   focused.
+ *
+ * The inner ring is a box-shadow and the outer ring an outline, so the two
+ * don't bleed into each other on rounded elements. `outline-color` is also
+ * set while unfocused, so the ring doesn't fade in from the text colour on
+ * elements with `transition-colors`.
+ */
+@utility focus-ring {
+  outline-color: var(--focus);
+  &:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px var(--focus-inverse);
+  }
+}
+
+@utility focus-ring-inverse {
+  outline-color: var(--focus-inverse);
+  &:focus-visible {
+    outline: 3px solid var(--focus-inverse);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px var(--focus);
+  }
+}
+
+@utility manual-focus-ring {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--focus-inverse);
+}
+
+@utility manual-focus-ring-inverse {
+  outline: 3px solid var(--focus-inverse);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--focus);
+}
+
+/* Animations and transitions respect the visitor's motion setting. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
+  }
+}

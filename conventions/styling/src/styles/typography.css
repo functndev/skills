@@ -1,0 +1,44 @@
+/**
+ * Per project: the text styles from the Figma file, one utility each. Headings
+ * switch from their mobile to their desktop size at one breakpoint, noted
+ * here and in CLAUDE.md.
+ *
+ * Add every style name to `TEXT_STYLES` in `src/lib/cn.ts` as well, so
+ * tailwind-merge treats them as font sizes rather than colours.
+ */
+
+@utility text-heading-xl {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 2.5rem;
+  line-height: 1.1;
+
+  @variant lg {
+    font-size: 4rem;
+  }
+}
+
+@utility text-heading-lg {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.2;
+
+  @variant lg {
+    font-size: 2.5rem;
+  }
+}
+
+@utility text-body-md {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@utility text-label-sm {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1;
+}
